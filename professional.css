@@ -168,7 +168,7 @@ ul, ol {
 .hero {
   height: 100%;
   background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.8)),
-              url('/assets/images/91903-campus\ entrance\ 2.jpg');
+              url('assets/images/91903-campus\ entrance\ 2.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1035,7 +1035,7 @@ ul, ol {
 #lightbox #close:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
-
+ 
 /* ===== ANIMATIONS ===== */
 @keyframes fadeInUp {
   from {
@@ -1158,6 +1158,28 @@ ul, ol {
   .about-stats {
     grid-template-columns: 1fr;
   }
+
+  /* Fix hero-scroll positioning on mobile */
+  .hero-scroll {
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem;
+    background: rgba(30, 58, 138, 0.8);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll span {
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1216,7 +1238,7 @@ textarea:focus {
 @media print {
   .navbar,
   .hamburger,
-  .hero-scroll,
+  /* .hero-scroll, */
   #scrollTopBtn,
   #lightbox {
     display: none !important;
@@ -1227,7 +1249,6 @@ textarea:focus {
     color: #ffffff !important;
     page-break-inside: avoid;
   }
-
   .course-card,
   .campus-card,
   .facility-card,
